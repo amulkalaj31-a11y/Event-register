@@ -1,0 +1,43 @@
+<div id="registration-app" style="max-width: 400px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 8px;">
+    <h3>Event Registration</h3>
+    <label>Full Name:</label><br>
+    <input type="text" id="name" style="width: 100%; margin-bottom: 15px;"><br>
+    
+    <label>Ticket Type:</label><br>
+    <select id="ticketType" onchange="calculatePrice()" style="width: 100%; margin-bottom: 15px;">
+        <option value="standard">Standard - ₹500</option>
+        <option value="vip">VIP - ₹1200</option>
+    </select>
+
+    <div id="priceDisplay" style="font-weight: bold; color: green; margin-bottom: 15px;">
+        Total: ₹500
+    </div>
+
+    <button onclick="register()" style="width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px;">
+        Register Now
+    </button>
+</div>
+
+<script>
+    function calculatePrice() {
+        const type = document.getElementById('ticketType').value;
+        const today = new Date();
+        const deadline = new Date('2026-05-15'); // Early bird deadline
+        
+        let price = type === 'vip' ? 1200 : 500;
+        
+        // Smart Logic: Apply 20% discount if registering early
+        if (today < deadline) {
+            price = price * 0.8;
+            document.getElementById('priceDisplay').innerText = `Early Bird Total: ₹${price}`;
+        } else {
+            document.getElementById('priceDisplay').innerText = `Total: ₹${price}`;
+        }
+    }
+
+    function register() {
+        const name = document.getElementById('name').value;
+        if(!name) return alert("Please enter your name");
+        alert(`Success! Ticket reserved for ${name}.`);
+    }
+</script>
